@@ -2,7 +2,7 @@
 {% set images = version.stack|default([]) %}
 {% set imageConfig = {_config_type: 'image', _image_format: 'webp', _width: 1600, _height: 1200, _quality: 90, _watermark_hash: '8fd9c7479c932fead585f83b866b920d5aabcfdb'} %}
 {% set previewConfig = {_config_type: 'image', _image_format: 'webp', _width: 300, _height: 200, _quality: 90, _resize: 'smartCrop'} %}
-{% set imageUrl = images is not empty ? ems_asset_path(images|first, imageConfig) : asset('img/website/missing.' ~ locale ~ '.jpg', 'emsch') %}
+{% set imageUrl = images is not empty ? ems_asset_path(images|first, imageConfig)~'?original='~images|first.filename : asset('img/website/missing.' ~ locale ~ '.jpg', 'emsch') %}
 <div class="{{ html_classes('carousel-item row g-0', {active: active|default(false)}) }}" data-index="{{ index }}">
     <div class="col-3 col-md-2 left-panel" tabindex="0">
         <div class="inner-stack">
@@ -30,7 +30,9 @@
     </div>
     <div class="col-12 col-md-3 right-panel" tabindex="0">
         <div class="wrapper-right-panel">
-            <h2 class="versionTitle">{{ version.label|default(version.name|default('')) }}</h2>
+            {% if version.label|default %}
+                <h2 class="versionTitle">{{ version.label }}</h2>
+            {% endif %}
             <ul>
                 {% if version.artist|default %}<li>{{ version.artist }}</li>{% endif %}
                 {% if version.date|default %}<li>{{ version.date|date('d/m/Y H:i') }}</li>{% endif %}
